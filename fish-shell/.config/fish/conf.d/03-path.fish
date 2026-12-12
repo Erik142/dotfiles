@@ -6,6 +6,7 @@ if status is-interactive
     fish_add_path /opt/homebrew/lib/ruby/gems/3.1.0/bin/ /opt/homebrew/opt/ruby@3.1/bin /opt/local/bin /opt/local/sbin /opt/homebrew/opt/python/libexec/bin /opt/homebrew/opt/gnu-sed/libexec/gnubin /opt/homebrew/opt/make/libexec/gnubin
     fish_add_path /opt/homebrew/opt/llvm/bin
     fish_add_path /opt/homebrew/opt/gnu-getopt/bin
+    fish_add_path $HOME/Library/Android/sdk/platform-tools $HOME/Library/Android/sdk/tools
   else
     fish_add_path -g $PYENV_ROOT/bin
   end
