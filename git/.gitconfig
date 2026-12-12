@@ -8,10 +8,10 @@
 	sort = -committerdate
 
 [credential]
-	credentialstore = gpg
-	helper = /usr/local/share/gcm-core/git-credential-manager
+	helper = 
+	helper = /usr/local/bin/git-credential-manager
 
-[credential "https://git.wahlberger.dev"]
+[credential "https://git.de.int.wahlberger.dev"]
 	provider = generic
 
 [credential "https://dev.azure.com"]
