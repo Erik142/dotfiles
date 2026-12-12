@@ -1,3 +1,4 @@
 Brewfile.lock.json
 fish-shell/.config/fish/conf.d/1000-secrets.fish
 scripts/.dotfiles/pendulum-log.csv
+navi/.config/navi/navi.log

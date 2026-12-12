@@ -1,0 +1,17 @@
+cheats:
+  paths:
+    - ~/.config/navi/cheats
+
+# navi only takes named ANSI colours; the terminal's Catppuccin palette renders them.
+# Widths are navi's defaults: a column given without them falls back to 26%/20.
+style:
+  tag:
+    color: magenta
+    width_percentage: 26
+    min_width: 20
+  comment:
+    color: grey
+    width_percentage: 42
+    min_width: 45
+  snippet:
+    color: blue

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Pick a navi snippet in a tmux popup and paste it, unexecuted, into the
+# pane the popup was opened from. Works in local shells, ssh and serial
+# consoles alike, since the text is injected by tmux rather than a shell widget.
+#
+# Usage (from .tmux.conf): display-popup -E "tmux-snip"
+#
+# display-popup does not expand formats in its command, so '#{pane_id}' can't
+# be passed in. Inside the popup, $TMUX names the session, and display-message
+# resolves to that session's active pane: the one the popup was opened over.
+set -euo pipefail
+
+die() {
+	tmux display-message "tmux-snip: $*"
+	exit 1
+}
+
+target=${1:-$(tmux display-message -p '#{pane_id}')}
+[[ $target == %* ]] && tmux display-message -p -t "$target" '' >/dev/null 2>&1 ||
+	die "invalid target pane '$target'"
+cheats=${TMUX_SNIP_PATH:-$HOME/.config/navi/cheats}
+
+cmd=$(navi --print --path "$cheats") || exit 0
+[[ -n $cmd ]] || exit 0
+
+# A pane in copy-mode would swallow the paste.
+if [[ $(tmux display-message -p -t "$target" '#{pane_in_mode}') == 1 ]]; then
+	tmux send-keys -t "$target" -X cancel
+fi
+
+# load-buffer from stdin avoids tmux/shell quoting issues; no trailing newline,
+# so the command waits on the prompt for review. -p brackets only if the app asked.
+printf '%s' "$cmd" | tmux load-buffer -b tmux-snip -
+tmux paste-buffer -p -d -b tmux-snip -t "$target"

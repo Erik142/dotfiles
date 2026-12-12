@@ -1,0 +1,26 @@
+% embedded, device
+
+# Update firmware on device (copy .swu image and run swupdate)
+scp <fw> root@<ip>:/tmp/fw.swu && ssh root@<ip> swupdate -i /tmp/fw.swu
+
+# Open a shell on device
+ssh root@<ip>
+
+# Serial console
+picocom -b <baud> <tty>
+
+$ fw: fd -e swu . "$HOME"
+$ ip: printf '%s\n' 192.168.1.10 192.168.7.2
+$ baud: printf '%s\n' 115200 1500000 9600
+$ tty: ls /dev/cu.usb* /dev/tty.usb* 2>/dev/null
+
+% search
+
+# Find files by extension
+fd -e <ext> <pattern>
+
+# Grep a file type for a pattern
+rg -t <type> '<pattern>'
+
+$ ext: printf '%s\n' dts dtsi c h bb bbappend conf
+$ type: printf '%s\n' c cpp rust py sh

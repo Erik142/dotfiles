@@ -106,6 +106,7 @@ brew "monkeysphere"
 brew "mono"
 brew "yt-dlp"
 brew "mpv", link: false
+brew "navi"
 brew "ncspot"
 brew "nebula"
 brew "notmuch"
