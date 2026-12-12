@@ -12,7 +12,6 @@ alias cat="bat --theme='Catppuccin Macchiato'"
 alias tmux="tmux -S $HOME/.tmux.sock"
 alias g=git
 alias k=kubectl
-alias fzf="fzf --color=16,bg+:-1"
 
 abbr --add note zk edit --interactive
 abbr --add znote zk edit --interactive "$HOME/notes/zettelkasten"

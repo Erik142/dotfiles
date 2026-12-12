@@ -8,11 +8,16 @@ set -U PYTHONPATH /opt/homebrew/lib/python3.10/site-packages
 
 set -gx PY_COLORS 1
 
-set -gx _ZO_FZF_OPTS "--color=16,bg+:-1"
-
 set -gx LANG en_US.UTF-8
 
-set -gx FZF_DEFAULT_OPTS "--color=16,bg+:-1"
+# Catppuccin Macchiato (github.com/catppuccin/fzf), bg left to the terminal
+set -gx FZF_DEFAULT_OPTS "\
+--color=bg+:#363A4F,bg:-1,spinner:#F4DBD6,hl:#ED8796 \
+--color=fg:#CAD3F5,header:#ED8796,info:#C6A0F6,pointer:#F4DBD6 \
+--color=marker:#B7BDF8,fg+:#CAD3F5,prompt:#C6A0F6,hl+:#ED8796 \
+--color=selected-bg:#494D64 \
+--color=border:#6E738D,label:#CAD3F5"
+set -gx _ZO_FZF_OPTS $FZF_DEFAULT_OPTS
 
 set -Ux nvm_default_version v18.11.0
 
