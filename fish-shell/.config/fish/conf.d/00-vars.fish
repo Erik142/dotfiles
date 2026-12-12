@@ -16,5 +16,8 @@ set -gx FZF_DEFAULT_OPTS "--color=16,bg+:-1"
 
 set -Ux nvm_default_version v18.11.0
 
-set -gx fish_config_type "public"
+set -gx fish_config_type "private"
+
+set -gx LINUX_REPO $HOME/Projekt/development/embedded/linux
+set -gx UBOOT_REPO $HOME/Projekt/development/embedded/u-boot
 set fish_greeting
