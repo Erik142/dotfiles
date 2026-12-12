@@ -1,12 +1,9 @@
 #!/usr/bin/env bash
 
-TMUX_STORAGE_DIR="$HOME/.tmux"
-TMUX_STORAGE_FILE="${TMUX_STORAGE_DIR}/storage_data"
-TMUX_STORAGE_MOUNT_POINT="/System/Volumes/Data"
+script_dir="$(cd "$(dirname "$(readlink -f "$0")")" || exit; pwd)"
 
-ETH_INTERFACES="en0"
-
-MODULES="ip storage"
+#shellcheck source=/dev/null
+. "${script_dir}/tmux-status.conf"
 
 function get_interface_ip() {
   local interface
@@ -44,21 +41,9 @@ function get_ip_data() {
 }
 
 function get_storage_data() {
-  if [ ! -d "${TMUX_STORAGE_DIR}" ]; then
-    mkdir -p "${TMUX_STORAGE_DIR}"
-  fi
-
-  if [ "$(date +%S)" != "00" ]; then
-    if [ ! -f "${TMUX_STORAGE_FILE}" ]; then
-      echo "N/A"
-      return
-    fi
-  else
-    if [ "$(uname -s)" == "Darwin" ]; then
-      df -H --libxo=json "${TMUX_STORAGE_MOUNT_POINT}" | jq -r '"\(."storage-system-information".filesystem[0].used)/\(."storage-system-information".filesystem[0].blocks)"' > "${TMUX_STORAGE_FILE}" 2>/dev/null
-    else
-      df --output=used,size -h "${TMUX_STORAGE_MOUNT_POINT}" | tail -1 | xargs echo -n | tr ' ' '/' > "${TMUX_STORAGE_FILE}"
-    fi
+  if [ ! -f "${TMUX_STORAGE_FILE}" ]; then
+    echo "N/A"
+    return
   fi
 
   cat "${TMUX_STORAGE_FILE}"
@@ -66,6 +51,25 @@ function get_storage_data() {
 
 function get_time_data() {
   date --rfc-3339=seconds | cut -d "+" -f1
+}
+
+function get_task_data() {
+  tasks_num=0
+  due_tasks=$(task _id due.before:today or due:today 2>/dev/null)
+
+  if [ -n "${due_tasks}" ]; then
+    tasks_num=$(echo "${due_tasks}" | wc -l | xargs)
+  fi
+
+  if ((tasks_num == 1)); then
+  echo "${tasks_num} task due"
+  else
+  echo "${tasks_num} tasks due"
+  fi
+}
+
+function get_connectivity_data() {
+  fping -c 1 -r 1 -p200 -t200 -q 1.1.1.1 && echo "🌐✅" || echo "🌐❌"
 }
 
 output=""
